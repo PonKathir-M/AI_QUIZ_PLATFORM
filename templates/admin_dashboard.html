@@ -1,0 +1,87 @@
+{% extends "layout.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+    <h2>Welcome, {{ email }}!</h2>
+    <p>This is the admin overview of the entire platform.</p>
+
+    <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr);">
+        <div class="card stat-card">
+            <h3>Total Quizzes</h3>
+            <p>{{ total_quizzes }}</p>
+        </div>
+        <div class="card stat-card">
+            <h3>Total Creators</h3>
+            <p>{{ total_creators }}</p>
+        </div>
+        <div class="card stat-card">
+            <h3>Total Participants</h3>
+            <p>{{ total_participants }}</p>
+        </div>
+        <div class="card stat-card">
+            <h3>Manage Creators</h3>
+            <p style="font-size: 1.5rem; margin-top: 10px;">
+                <a href="{{ url_for('admin_users') }}" class="btn">View List</a>
+            </V>
+        </div>
+    </div>
+    
+    <div class="card text-center">
+        <h3>Platform Report</h3>
+        <p>Download a single CSV file with all creator and participant result data.</p>
+        <a href="{{ url_for('admin_download_report') }}" class="btn btn-secondary">Download Full Report (CSV)</a>
+    </div>
+
+    <div class="card">
+        <h3>Top Topics</h3>
+        {% if topic_counts %}
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Topic</th>
+                        <th>Quizzes Created</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for topic, count in topic_counts %}
+                    <tr>
+                        <td>{{ topic }}</td>
+                        <td>{{ count }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No topics created yet.</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h3>All Participant Feedback</h3>
+        {% if all_feedback %}
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Quiz Topic</th>
+                        <th>Rating</th>
+                        <th>Suggestion</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for feedback, result, quiz in all_feedback %}
+                    <tr>
+                        <td>{{ quiz.topic }}</td>
+                        <td>{{ "★" * feedback.rating }}{{ "☆" * (5 - feedback.rating) }}</td>
+                        <td>{{ feedback.suggestion if feedback.suggestion else 'N/A' }}</td>
+                        <td>{{ result.submitted_at.strftime('%Y-%m-%d') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No feedback has been submitted yet.</p>
+        {% endif %}
+    </div>
+{% endblock %}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Quiz - AI Quiz Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="index-page-container">
+
+        <div class="index-logo">
+            AI QUIZ 🧠
+            </div>
+
+        <div class="join-form-container">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                <div class="flash-messages" style="margin-bottom: 20px;">
+                    {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('index') }}" method="POST" class="join-form">
+                <input type="text" id="quiz_code" name="quiz_code" placeholder="Enter a join code" required
+                       style="text-transform:uppercase" maxlength="6">
+                <button type="submit" class="btn">Join</button>
+            </form>
+        </div>
+
+        <footer style="margin-top: 40px; text-align: center; color: var(--secondary-text); font-size: 0.9rem;">
+             <a href="{{ url_for('login') }}" style="color: var(--secondary-text); margin: 0 10px;">Admin/Creator Login</a> |
+             <span>&copy; 2025 AI Quiz Platform</span> </footer>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,64 @@
+{% extends "layout.html" %}
+
+{% block title %}Quiz Results{% endblock %}
+
+{% block content %}
+    <div class="result-grid">
+        <div class="card main-result">
+            {% if show_scores %}
+                <div class="result-header">
+                    <h1>Quiz Complete! ✨</h1>
+                    <h2>Your Final Score: {{ score }} pts</h2>
+                    <p class="h3">You answered <strong>{{ correct_count }} / {{ num_questions }}</strong> questions correctly.</p>
+                </div>
+
+                <div class="review-answers">
+                    <h3>Review Your Answers</h3>
+                    {% for i, data in user_answers.items() %}
+                        <div class="question-block review">
+                            <p><strong>Q: {{ data.question }}</strong></p>
+                            <p class="
+                                {% if data.user_answer == data.correct_answer %}
+                                    correct
+                                {% else %}
+                                    incorrect
+                                {% endif %}
+                            ">
+                                Your answer: {{ data.user_answer if data.user_answer else "Not answered" }}
+                            </p>
+                            {% if data.user_answer != data.correct_answer %}
+                                <p class="correct">Correct answer: {{ data.correct_answer }}</p>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+
+            {% else %}
+                <div class="result-header">
+                    <h1>Thank You!</h1>
+                    <h2>Your results have been submitted to the quiz creator.</h2>
+                    <p>You may now close this window.</p>
+                </div>
+            {% endif %}
+
+            <a href="/" class="btn" style="margin-top: 20px;">Take Another Quiz</a>
+        </div>
+
+        <div class="card leaderboard">
+            <h3>Top 5 Scores 🏆</h3>
+            <p>(Based on final bonus score)</p>
+            {% if leaderboard %}
+                <ol class="leaderboard-list">
+                    {% for entry in leaderboard %}
+                        <li>
+                            <span class="leaderboard-name">{{ entry.participant_name }}</span>
+                            <span class="leaderboard-score">{{ entry.score }} pts</span>
+                        </li>
+                    {% endfor %}
+                </ol>
+            {% else %}
+                <p>Be the first to get on the leaderboard!</p>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

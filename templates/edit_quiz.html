@@ -1,0 +1,66 @@
+{% extends "layout.html" %}
+
+{% block title %}Edit Draft: {{ quiz.topic }}{% endblock %}
+
+{% block content %}
+    <a href="{{ url_for('creator_dashboard') }}">&larr; Back to Dashboard</a>
+    <h2>Edit Draft Quiz</h2>
+    
+    <div class="card">
+        <form action="{{ url_for('edit_quiz', quiz_id=quiz.id) }}" method="POST" class="edit-quiz-form">
+            <div class="form-group">
+                <label for="topic">Quiz Topic</label>
+                <input type="text" name="topic" id="topic" value="{{ quiz.topic }}">
+            </div>
+            
+            <hr>
+
+            {% for question in quiz_data %}
+                {% set q_index = loop.index0 %}
+                <div class="question-edit-block">
+                    <h4>Question {{ loop.index }}</h4>
+                    <div class="form-group">
+                        <label for="question-{{ q_index }}">Question Text:</label>
+                        <textarea name="question-{{ q_index }}" id="question-{{ q_index }}" rows="3">{{ question.question }}</textarea>
+                    </div>
+
+                    <label>Options:</label>
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <input type="text" name="option-{{ q_index }}-0" value="{{ question.options[0] }}" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" name="option-{{ q_index }}-1" value="{{ question.options[1] }}" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" name="option-{{ q_index }}-2" value="{{ question.options[2] }}" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" name="option-{{ q_index }}-3" value="{{ question.options[3] }}" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="answer-{{ q_index }}">Correct Answer:</label>
+                        <select name="answer-{{ q_index }}" id="answer-{{ q_index }}">
+                            <option value="0" {% if question.options[0] == question.answer %}selected{% endif %}>Option 1</option>
+                            <option value="1" {% if question.options[1] == question.answer %}selected{% endif %}>Option 2</option>
+                            <option value="2" {% if question.options[2] == question.answer %}selected{% endif %}>Option 3</option>
+                            <option value="3" {% if question.options[3] == question.answer %}selected{% endif %}>Option 4</option>
+                        </select>
+                    </div>
+                </div>
+            {% endfor %}
+            
+            <button type="submit" class="btn">Save Draft</button>
+        </form>
+    </div>
+    
+    <div class="card text-center">
+        <h3>Ready to go live?</h3>
+        <p>Once you publish, this quiz can no longer be edited.</p>
+        <form action="{{ url_for('publish_quiz', quiz_id=quiz.id) }}" method="POST" onsubmit="return confirm('Are you sure you want to publish? This quiz can no longer be edited.');">
+            <button type="submit" class="btn btn-success">Publish Quiz</button>
+        </form>
+    </div>
+{% endblock %}

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Take the Quiz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Here's Your Quiz!</h1>
+        <form action="/submit" method="POST">
+            {% for question in questions %}
+            
+            {% set question_index = loop.index0 %}
+            
+            <div class="question-block">
+                <h3>Question {{ loop.index }}: {{ question.question }}</h3>
+                <div class="options">
+                    {% for option in question.options %}
+                    <label class="option-label">
+                        
+                        <input type="radio" name="question-{{ question_index }}" value="{{ option }}" required>
+                        {{ option }}
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+            <button type="submit" class="btn">Submit Answers</button>
+        </form>
+    </div>
+</body>
+</html> 
