@@ -30,6 +30,8 @@ Flask-SQLAlchemy==3.1.1
 Flask-WTF==1.2.2
 gitdb==4.0.12
 GitPython==3.1.45
+psycopg2-binary
+
 google-ai-generativelanguage==0.6.15
 google-api-core==2.26.0
 google-api-python-client==2.185.0
